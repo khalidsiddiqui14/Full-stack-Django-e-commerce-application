@@ -1,0 +1,21 @@
+<div class="product-card">
+    <a href="{% url 'product_detail' product.slug %}">
+        {% if product.image %}
+            <img src="{{ product.image.url }}" alt="{{ product.name }}">
+        {% else %}
+            <img src="/static/images/no-image.png" alt="No image">
+        {% endif %}
+    </a>
+
+    <h3>{{ product.name }}</h3>
+    <p class="price">₹{{ product.price }}</p>
+
+    {% if product.in_stock %}
+        <form method="post" action="{% url 'add_to_cart' product.id %}">
+            {% csrf_token %}
+            <button type="submit">Add to Cart</button>
+        </form>
+    {% else %}
+        <p class="out-stock">Out of Stock</p>
+    {% endif %}
+</div>

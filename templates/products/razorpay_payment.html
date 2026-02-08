@@ -1,0 +1,96 @@
+{% extends "products/product_base.html" %}
+{% block title %}Complete Payment{% endblock %}
+
+{% block content %}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+
+            <div class="card shadow-sm border-0">
+                <div class="card-body text-center">
+
+                    <h4 class="fw-bold mb-3">💳 Complete Your Payment</h4>
+
+                    <p class="mb-1">
+                        <strong>Order ID:</strong> {{ order.id }}
+                    </p>
+
+                    <p class="mb-3">
+                        <strong>Total Amount:</strong> ₹{{ order.total_amount }}
+                    </p>
+
+                    <button id="rzp-button"
+                            class="btn btn-primary btn-lg w-100 mb-3">
+                        Pay Now
+                    </button>
+
+                    <!-- Hidden form (payment success ke baad backend ko data bhejne ke liye) -->
+                    <form id="payment-form"
+                          method="POST"
+                          action="{% url 'verify_payment' %}">
+                        {% csrf_token %}
+
+                        <input type="hidden" name="order_id" value="{{ order.id }}">
+                        <input type="hidden" name="razorpay_payment_id">
+                        <input type="hidden" name="razorpay_order_id">
+                        <input type="hidden" name="razorpay_signature">
+                    </form>
+
+                    <p class="text-muted small">
+                        🔒 Secure payment powered by Razorpay
+                    </p>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- Razorpay Checkout JS (NO INSTALL REQUIRED) -->
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
+<script>
+    var options = {
+        key: "{{ razorpay_key }}",
+        amount: "{{ order.total_amount|floatformat:2 }} * 100",  // paisa
+        currency: "INR",
+        name: "My Shop",
+        description: "Order Payment",
+        order_id: "{{ order.razorpay_order_id }}",
+
+        handler: function (response) {
+            document.querySelector('[name="razorpay_payment_id"]').value =
+                response.razorpay_payment_id;
+
+            document.querySelector('[name="razorpay_order_id"]').value =
+                response.razorpay_order_id;
+
+            document.querySelector('[name="razorpay_signature"]').value =
+                response.razorpay_signature;
+
+            document.getElementById("payment-form").submit();
+        },
+
+        modal: {
+            ondismiss: function () {
+                alert("Payment cancelled");
+                window.location.href = "{% url 'checkout' %}";
+            }
+        },
+
+        theme: {
+            color: "#0d6efd"
+        }
+    };
+
+    var rzp1 = new Razorpay(options);
+
+    document.getElementById("rzp-button").onclick = function (e) {
+        rzp1.open();
+        e.preventDefault();
+    };
+</script>
+
+{% endblock %}

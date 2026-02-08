@@ -1,0 +1,32 @@
+{% extends 'products/product_base.html' %}
+
+{% block title %}My Profile{% endblock %}
+
+{% block content %}
+
+<div class="row justify-content-center">
+    <div class="col-md-6">
+
+        <div class="card shadow-sm p-4">
+            <h4 class="mb-4">👤 My Profile</h4>
+
+            <p><strong>Username:</strong> {{ request.user.username }}</p>
+            <p><strong>Email:</strong> {{ request.user.email }}</p>
+
+            <hr>
+
+            <div class="d-grid gap-2">
+                <a href="{% url 'my_orders' %}" class="btn btn-dark">
+                    📦 My Orders
+                </a>
+
+                <a href="/" class="btn btn-outline-dark">
+                    🛍 Continue Shopping
+                </a>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,149 @@
+{% extends 'products/product_base.html' %}
+{% block title %}Checkout{% endblock %}
+
+{% block content %}
+<h3 class="fw-bold mb-4">🧾 Checkout</h3>
+
+<div class="row g-4">
+
+    <!-- LEFT: DELIVERY + PAYMENT -->
+    <div class="col-lg-7">
+
+        <form method="post" class="checkout-form">
+            {% csrf_token %}
+
+            <!-- ================= DELIVERY DETAILS ================= -->
+            <div class="card shadow-sm border-0 mb-4">
+                <div class="card-body">
+
+                    <h5 class="fw-bold mb-3">
+                        🚚 Delivery Details
+                    </h5>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Full Name *</label>
+                        <input type="text" name="full_name"
+                               class="form-control"
+                               placeholder="Enter your full name" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Address *</label>
+                        <textarea name="address"
+                                  class="form-control"
+                                  rows="3"
+                                  placeholder="House no, street, area"
+                                  required></textarea>
+                    </div>
+
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">City *</label>
+                            <input type="text" name="city"
+                                   class="form-control"
+                                   placeholder="City" required>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Phone *</label>
+                            <input type="tel" name="phone"
+                                   class="form-control"
+                                   placeholder="10-digit mobile number" required>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- ================= PAYMENT METHOD ================= -->
+            <div class="card shadow-sm border-0 mb-4">
+                <div class="card-body">
+
+                    <h5 class="fw-bold mb-3">
+                        💳 Payment Method
+                    </h5>
+
+                    <!-- COD -->
+                    <div class="form-check border rounded p-3 mb-3">
+                        <input class="form-check-input"
+                               type="radio"
+                               name="payment_method"
+                               id="cod"
+                               value="cod"
+                               checked>
+                        <label class="form-check-label fw-bold ms-2" for="cod">
+                            Cash on Delivery
+                        </label>
+                        <div class="text-muted small ms-4">
+                            Pay when the product is delivered
+                        </div>
+                    </div>
+
+                    <!-- ONLINE PAYMENT -->
+                    <div class="form-check border rounded p-3">
+                        <input class="form-check-input"
+                               type="radio"
+                               name="payment_method"
+                               id="online"
+                               value="online">
+                        <label class="form-check-label fw-bold ms-2" for="online">
+                            Online Payment
+                        </label>
+                        <div class="text-muted small ms-4">
+                            UPI · Card · NetBanking
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- ================= PLACE ORDER ================= -->
+            <button type="submit"
+                    class="btn btn-warning btn-lg fw-bold w-100 py-2">
+                Place Order
+            </button>
+
+            <p class="text-muted small mt-3">
+                ✔ Secure checkout · ✔ Trusted delivery
+            </p>
+
+        </form>
+
+    </div>
+
+    <!-- RIGHT: ORDER SUMMARY -->
+    <div class="col-lg-5">
+        <div class="card shadow-sm border-0 sticky-top" style="top: 90px;">
+            <div class="card-body">
+
+                <h5 class="fw-bold mb-3">
+                    🧾 Order Summary
+                </h5>
+
+                <ul class="list-group list-group-flush mb-3">
+                    {% for item in cart_items %}
+                    <li class="list-group-item d-flex justify-content-between">
+                        <div>
+                            {{ item.product.name }}<br>
+                            <small class="text-muted">
+                                Qty: {{ item.quantity }}
+                            </small>
+                        </div>
+                        <strong>₹{{ item.subtotal }}</strong>
+                    </li>
+                    {% endfor %}
+                </ul>
+
+                <hr>
+
+                <div class="d-flex justify-content-between fs-5 fw-bold">
+                    <span>Total Payable</span>
+                    <span>₹{{ total }}</span>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+</div>
+{% endblock %}

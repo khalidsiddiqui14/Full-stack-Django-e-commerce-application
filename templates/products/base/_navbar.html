@@ -1,0 +1,36 @@
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm">
+    <div class="container">
+
+        <a class="navbar-brand" href="/">🛍 MyShop</a>
+
+        <div class="d-flex align-items-center gap-3">
+
+            {% if user.is_authenticated %}
+                <span class="text-white small">
+                    Hi, {{ user.username }}
+                </span>
+
+                <a class="text-white text-decoration-none"
+                   href="{% url 'my_orders' %}">
+                    📦 My Orders
+                </a>
+
+                <a class="text-white text-decoration-none"
+                   href="{% url 'view_cart' %}">
+                    🛒 Cart ({{ cart_item_count }})
+                </a>
+
+                <a class="btn btn-outline-light btn-sm"
+                   href="{% url 'logout' %}">
+                    Logout
+                </a>
+            {% else %}
+                <a class="btn btn-outline-light btn-sm"
+                   href="{% url 'login' %}">
+                    Login
+                </a>
+            {% endif %}
+
+        </div>
+    </div>
+</nav>
